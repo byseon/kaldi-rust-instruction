@@ -1,8 +1,10 @@
-# Kaldi 음성 인식 실습 · 셸 기초부터 음향 모델까지
+# Kaldi 음성 인식 실습 · 셸 기초부터 디코딩 그래프까지
 
 [English](README.md)
 
 LibriSpeech 낭독 음성으로 데이터 준비, 언어 모델, 음향 특징 추출을 실습합니다. 세 가지 음향 모델을 학습하고 결정 트리와 가우시안 혼합 분포를 비교한 뒤, 직접 추출한 MFCC로 음소 사례 연구를 설계합니다.
+
+원본 Kaldi INSTRUCTIONAL 강의는 Michael Capizzi가 만들었습니다. 이 한·영 Rust판은 Seongjin Park이 번역·재구성한 한국어 강의의 단원 순서를 따릅니다. [원본 강의](https://github.com/michaelcapizzi/kaldi/tree/7f7c87e1f3139aecfeeda4483e1defb27be64200/egs/INSTRUCTIONAL) · [기존 한국어판](https://github.com/seongjinpark-88/kaldi/tree/7454ef603b683e52b7feb413c0211040b8fa3544/egs/INSTRUCTIONAL) · [출처 고지](NOTICE.md)
 
 ## 시작하기
 
@@ -40,6 +42,12 @@ uv pip install --python .venv/bin/python -r requirements.txt
 - [2.10 · 학습 실험 디렉터리 살펴보기](notebooks/ko/2.10-inspect-experiments.ipynb)
 - [2.11 · 결정 트리와 음향 모델 분석하기](notebooks/ko/2.11-analyze-acoustic-models.ipynb)
 - [2.HW · 과제 · MFCC 사례 연구](notebooks/ko/2.HW-mfcc-case-study.ipynb)
+- [3.1 · ARPA 언어 모델로 G.fst 만들기](notebooks/ko/3.1-build-grammar.ipynb)
+- [3.2 · G.fst에서 경로와 확률 읽기](notebooks/ko/3.2-inspect-grammar.ipynb)
+- [3.3 · 모노폰 단어 탐색 그래프 만들기](notebooks/ko/3.3-compile-monophone-hclg.ipynb)
+- [3.4 · 델타 트라이폰 그래프 만들기](notebooks/ko/3.4-compile-triphone-hclg.ipynb)
+- [3.5 · LDA+MLLT 트라이폰 그래프 만들기](notebooks/ko/3.5-compile-lda-mllt-hclg.ipynb)
+- [3.6 · HCLG.fst 구조와 세 모델 비교하기](notebooks/ko/3.6-analyze-hclg.ipynb)
 
 ## 바로 MFCC 실습을 열려면
 
@@ -57,6 +65,14 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -m recipes.acoustic all
 ```
 
+## 디코딩 그래프 실습부터 시작하려면
+
+새로 클론한 저장소에서 3.1부터 시작하려면 위의 데이터 준비와 음향 모델 학습 명령을 먼저 실행하세요. 3.1~3.6에서 동물 예문 문법과 세 모델의 단어 탐색 그래프를 만듭니다. 3.6 분석에 필요한 그래프를 한 번에 준비하려면 아래 명령을 사용하세요. 음성용 문법에는 학습 전사 두 개를 사용하며, 같은 두 발화로 디코딩 경로를 확인합니다.
+
+```sh
+.venv/bin/python -m recipes.graphs all
+```
+
 ## 강의 범위와 출처
 
-원본 강의 0.0~2.11의 순서와 1.HW·2.HW를 유지한 소규모 실습판입니다. 대용량 말뭉치 대신 dev-clean과 test-clean에서 두 발화씩 사용합니다. 원본 IRSTLM 실습은 읽어볼 수 있는 Python 추정기와 Rust `arpa2fst`로 옮겼습니다. `kaldi-rust`가 MFCC, 아카이브 입출력 및 CMVN 통계를 처리합니다. 2.5의 음소 레이블은 원본 수업의 참조 정렬입니다. 음성 및 교재 출처와 이용 조건은 [자료 고지](NOTICE.md)에 있습니다.
+원본 강의 0.0~3.6의 순서와 1.HW·2.HW를 유지한 소규모 실습판입니다. 대용량 말뭉치 대신 dev-clean과 test-clean에서 두 발화씩 사용합니다. 원본 IRSTLM 실습은 읽어볼 수 있는 Python 추정기와 Rust `arpa2fst`로 옮겼습니다. `kaldi-rust`가 MFCC, 아카이브 입출력 및 CMVN 통계를 처리합니다. 2.5의 음소 레이블은 원본 수업의 참조 정렬입니다. 음성 및 교재 출처와 이용 조건은 [자료 고지](NOTICE.md)에 있습니다.

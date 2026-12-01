@@ -1,8 +1,10 @@
-# Kaldi speech recognition labs · From the shell to acoustic models
+# Kaldi speech recognition labs · From the shell to decoding graphs
 
 [한국어](README.ko.md)
 
 Prepare real LibriSpeech recordings, build a toy language model and extract speech features with kaldi-rust. Train three acoustic models, inspect their decision trees and Gaussian mixtures, and design an MFCC case study of your own.
+
+Michael Capizzi created the original Kaldi INSTRUCTIONAL course. This bilingual Rust edition follows Seongjin Park’s Korean adaptation and lesson numbering. [Original course](https://github.com/michaelcapizzi/kaldi/tree/7f7c87e1f3139aecfeeda4483e1defb27be64200/egs/INSTRUCTIONAL) · [Korean adaptation](https://github.com/seongjinpark-88/kaldi/tree/7454ef603b683e52b7feb413c0211040b8fa3544/egs/INSTRUCTIONAL) · [Credits](NOTICE.md)
 
 ## Get started
 
@@ -40,6 +42,12 @@ In JupyterLab, open lesson 0.0 under `notebooks/en/` and follow the links in ord
 - [2.10 · Inspect the experiment directories](notebooks/en/2.10-inspect-experiments.ipynb)
 - [2.11 · Analyze the decision trees and GMMs](notebooks/en/2.11-analyze-acoustic-models.ipynb)
 - [2.HW · Assignment · Investigate MFCCs](notebooks/en/2.HW-mfcc-case-study.ipynb)
+- [3.1 · Compile G.fst from an ARPA language model](notebooks/en/3.1-build-grammar.ipynb)
+- [3.2 · Trace paths and probabilities in G.fst](notebooks/en/3.2-inspect-grammar.ipynb)
+- [3.3 · Compile the monophone word-search graph](notebooks/en/3.3-compile-monophone-hclg.ipynb)
+- [3.4 · Compile the delta triphone graph](notebooks/en/3.4-compile-triphone-hclg.ipynb)
+- [3.5 · Compile the LDA+MLLT triphone graph](notebooks/en/3.5-compile-lda-mllt-hclg.ipynb)
+- [3.6 · Analyze and compare HCLG.fst](notebooks/en/3.6-analyze-hclg.ipynb)
 
 ## Jump to the MFCC lab
 
@@ -57,6 +65,14 @@ Run the data preparation command above, then start at 2.6. To prepare the models
 .venv/bin/python -m recipes.acoustic all
 ```
 
+## Start with decoding graphs
+
+To start at 3.1 in a fresh checkout, run the data and acoustic training commands above. Follow 3.1–3.6 to compile the animal grammar and build a word-search graph for each trained model. To prepare all graphs directly for the 3.6 analysis, run the command below. The speech grammar uses the two training transcripts, and the decode check uses the same two utterances.
+
+```sh
+.venv/bin/python -m recipes.graphs all
+```
+
 ## Course scope and sources
 
-This classroom edition preserves the sequence of lessons 0.0–2.11 and assignments 1.HW and 2.HW. It uses two utterances each from dev-clean and test-clean. The original IRSTLM exercise is adapted to a readable Python estimator and Rust-backed `arpa2fst`. The kaldi-rust package handles MFCC extraction, archive operations and CMVN statistics. The phone labels used in 2.5 come from the original workshop’s reference alignments. See the [source credits and licenses](NOTICE.md).
+This classroom edition preserves the sequence of lessons 0.0–3.6 and assignments 1.HW and 2.HW. It uses two utterances each from dev-clean and test-clean. The original IRSTLM exercise is adapted to a readable Python estimator and Rust-backed `arpa2fst`. The kaldi-rust package handles MFCC extraction, archive operations and CMVN statistics. The phone labels used in 2.5 come from the original workshop’s reference alignments. See the [source credits and licenses](NOTICE.md).

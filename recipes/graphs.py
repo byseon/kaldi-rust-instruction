@@ -82,7 +82,7 @@ def sentence_cost(graph, sentence):
     return min((distances.get(s, math.inf) + w for s, w in finals.items()), default=math.inf)
 
 
-def speech_language():
+def speech_language(order=3):
     """Build G from train text; keep dictionary pronunciations covered by the models."""
     SPEECH.mkdir(parents=True, exist_ok=True)
     sentences = list(table(TRAIN / "text").values())
@@ -121,7 +121,7 @@ def speech_language():
         silence_probability=0.5, silence_disambiguation=f"#{last}",
         disambiguation_pairs=[(phones["#0"], words["#0"])]))
     arpa = SPEECH / "train.arpa"
-    LanguageModel(sentences, 3).write_arpa(arpa)
+    LanguageModel(sentences, order).write_arpa(arpa)
     kaldi("arpa2fst", "--disambig-symbol=#0", f"--read-symbol-table={SPEECH}/words.txt",
           arpa, SPEECH / "G.fst")
     with TemporaryDirectory(dir=SPEECH) as tmp:
@@ -183,12 +183,14 @@ def check_decode(model, features):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["animal", "speech", "mono", "deltas", "lda_mllt", "all"])
-    stage = parser.parse_args().stage
+    parser.add_argument("--speech-order", type=int, choices=(1, 2, 3), default=3)
+    args = parser.parse_args()
+    stage = args.stage
     if stage in ("all", "animal"):
         for order in (2, 3):
             print(animal_grammar(order))
     if stage in ("all", "speech"):
-        speech_language()
+        speech_language(args.speech_order)
     for model in (MONO, DELTA, LDA):
         if stage in ("all", model.name):
             print(compile_hclg(model))

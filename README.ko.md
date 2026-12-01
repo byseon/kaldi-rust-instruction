@@ -44,6 +44,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 - [2.HW · 과제 · MFCC 사례 연구](notebooks/ko/2.HW-mfcc-case-study.ipynb)
 - [3.1 · ARPA 언어 모델로 G.fst 만들기](notebooks/ko/3.1-build-grammar.ipynb)
 - [3.2 · G.fst에서 경로와 확률 읽기](notebooks/ko/3.2-inspect-grammar.ipynb)
+- [3.HW · 언어 모델 FST 수정 및 검증 과제](notebooks/ko/3.HW-manipulate-language-fst.ipynb)
 - [3.3 · 모노폰 단어 탐색 그래프 만들기](notebooks/ko/3.3-compile-monophone-hclg.ipynb)
 - [3.4 · 델타 트라이폰 그래프 만들기](notebooks/ko/3.4-compile-triphone-hclg.ipynb)
 - [3.5 · LDA+MLLT 트라이폰 그래프 만들기](notebooks/ko/3.5-compile-lda-mllt-hclg.ipynb)
@@ -93,4 +94,6 @@ uv pip install --python .venv/bin/python -r requirements.txt
 
 ## 강의 범위와 출처
 
-원본 강의 0.0~4.6의 순서와 1.HW·2.HW·4.HW를 유지한 소규모 실습판입니다. 대용량 말뭉치 대신 dev-clean과 test-clean에서 각각 두 발화와 세 발화를 사용합니다. 원본 IRSTLM 실습은 읽어볼 수 있는 Python 추정기와 Rust `arpa2fst`로 옮겼습니다. `kaldi-rust`가 MFCC, 아카이브 입출력 및 CMVN 통계를 처리합니다. 2.5의 음소 레이블은 원본 수업의 참조 정렬입니다. 음성 및 교재 출처와 이용 조건은 [자료 고지](NOTICE.md)에 있습니다.
+원본 강의 0.0~4.6의 순서와 1.HW·2.HW·3.HW·4.HW를 유지한 소규모 실습판입니다. 대용량 말뭉치 대신 dev-clean과 test-clean에서 각각 두 발화와 세 발화를 사용합니다. 원본 IRSTLM 실습은 읽어볼 수 있는 Python 추정기와 Rust `arpa2fst`로 옮겼습니다. `kaldi-rust`가 MFCC, 아카이브 입출력 및 CMVN 통계를 처리합니다. 2.5의 음소 레이블은 원본 수업의 참조 정렬입니다. 음성 및 교재 출처와 이용 조건은 [자료 고지](NOTICE.md)에 있습니다.
+
+3.HW는 문법 실습과 HCLG 실습 사이에 복원한 Capizzi의 OpenFst 과제입니다. [강의 대조표](COURSE-CROSSWALK.md)에서 각 단원의 원본을 확인할 수 있습니다.

@@ -4,6 +4,8 @@ Michael Capizzi created the original Kaldi INSTRUCTIONAL workshops, including th
 
 Seongjin Park translated and reorganized those materials into the Korean workshop whose lesson numbering this edition follows. Its 3.1–3.6 correspond to Capizzi’s 7.1–7.2 and 8.1–8.4. [Earlier Korean edition](https://github.com/seongjinpark-88/kaldi/tree/7454ef603b683e52b7feb413c0211040b8fa3544/egs/INSTRUCTIONAL)
 
+The 3.HW notebook restores Michael Capizzi’s [original OpenFst homework (7.HW)](https://github.com/michaelcapizzi/kaldi/blob/7f7c87e1f3139aecfeeda4483e1defb27be64200/egs/INSTRUCTIONAL/7_HW_template-manipulating_lm_with_openfst.ipynb) after 3.2 in both languages. The [lesson crosswalk](COURSE-CROSSWALK.md) records the two source sequences.
+
 The byseon edition adapts these lessons into English and Korean notebooks that run with Python 3 and Rust-backed Kaldi tools. The new recipe code is distributed under the [Apache License 2.0](LICENSE). See the [upstream Kaldi notices](UPSTREAM-COPYING) and the [kaldi-rust implementation](https://github.com/byseon/kaldi-rust). Lessons 4.0–4.4 correspond to Capizzi’s 9.0–9.4, and 4.HW corresponds to his 10.HW. The phone alignment and TextGrid exercises in 4.5–4.6 follow Park’s additional Korean notebooks. Their headers link to those source lessons and to Capizzi’s overall workshop.
 
 - The six sentences in `assets/animal_corpus.txt` are reproduced from the workshop’s [animal language-model exercise](https://github.com/michaelcapizzi/kaldi/blob/7f7c87e1f3139aecfeeda4483e1defb27be64200/egs/INSTRUCTIONAL/resource_files/language_model/animal_corpus.txt).

@@ -21,8 +21,8 @@ def dictionary():
     return entries
 
 
-def ctm_rows(alignments, output):
-    kaldi("ali-to-phones", "--ctm-output=true", "--frame-shift=0.01", LDA / "final.mdl",
+def ctm_rows(alignments, output, model=LDA):
+    kaldi("ali-to-phones", "--ctm-output=true", "--frame-shift=0.01", model / "final.mdl",
           ark(alignments), output)
     symbols = {i: p for p, i in table(LANG / "phones.txt").items()}
     rows = defaultdict(list)
@@ -123,3 +123,26 @@ def test_alignment():
           LDA / "final.mdl", ark(out / "ref-graphs.ark"), ark(TEST / "lda.ark"),
           f"ark,t:{out}/ref.ali")
     return export_grids(out / "ref.ali", covered, TEST, out)
+
+
+def pronunciation_table(directory, key):
+    """Recover each word's realized phone sequence and possible dictionary spellings."""
+    grid = textgrid.openTextgrid(str(directory / f"{key}.TextGrid"), includeEmptyIntervals=False)
+    phones = grid.getTier("phones").entries
+    candidates = defaultdict(set)
+    for spelling, variants in dictionary().items():
+        for pron in variants:
+            candidates[pron].add(spelling)
+    result = []
+    for start, end, word in grid.getTier("words").entries:
+        pron = tuple(p.label for p in phones if start <= p.start and p.end <= end)
+        choices = sorted(candidates[pron])
+        if word not in choices:
+            raise ValueError(f"{key}: {word} has no dictionary match for {pron}")
+        result.append((start, end, " ".join(pron), " ".join(choices), word))
+    path = directory / f"{key}.pronunciations.tsv"
+    with path.open("w") as stream:
+        stream.write("start_s\tend_s\tphones\tcandidates\tword\n")
+        for row in result:
+            print(*row, sep="\t", file=stream)
+    return path

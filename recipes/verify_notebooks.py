@@ -13,7 +13,7 @@ def verify():
     root = Path(__file__).resolve().parents[1]
     os.environ["PATH"] = str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"]
     order = ["0.0", "0.1", "1.1", "1.2", "1.3", "1.4", "1.HW",
-             *(f"2.{n}" for n in range(12)), "2.HW", *(f"3.{n}" for n in range(1, 7)),
+             *(f"2.{n}" for n in range(12)), "2.HW", "3.1", "3.2", "3.HW", *(f"3.{n}" for n in range(3, 7)),
              *(f"4.{n}" for n in range(7)), "4.HW"]
     editions = []
     for lang in ("en", "ko"):

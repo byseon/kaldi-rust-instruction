@@ -44,6 +44,7 @@ In JupyterLab, open lesson 0.0 under `notebooks/en/` and follow the links in ord
 - [2.HW · Assignment · Investigate MFCCs](notebooks/en/2.HW-mfcc-case-study.ipynb)
 - [3.1 · Compile G.fst from an ARPA language model](notebooks/en/3.1-build-grammar.ipynb)
 - [3.2 · Trace paths and probabilities in G.fst](notebooks/en/3.2-inspect-grammar.ipynb)
+- [3.HW · Edit and test a language-model FST](notebooks/en/3.HW-manipulate-language-fst.ipynb)
 - [3.3 · Compile the monophone word-search graph](notebooks/en/3.3-compile-monophone-hclg.ipynb)
 - [3.4 · Compile the delta triphone graph](notebooks/en/3.4-compile-triphone-hclg.ipynb)
 - [3.5 · Compile the LDA+MLLT triphone graph](notebooks/en/3.5-compile-lda-mllt-hclg.ipynb)
@@ -93,4 +94,6 @@ All three recordings from speaker 1089 are scored against their full reference t
 
 ## Course scope and sources
 
-This classroom edition preserves the sequence of lessons 0.0–4.6 and assignments 1.HW, 2.HW and 4.HW. It uses two utterances from dev-clean and three from test-clean. The original IRSTLM exercise is adapted to a readable Python estimator and Rust-backed `arpa2fst`. The kaldi-rust package handles MFCC extraction, archive operations and CMVN statistics. The phone labels used in 2.5 come from the original workshop’s reference alignments. See the [source credits and licenses](NOTICE.md).
+This classroom edition preserves the sequence of lessons 0.0–4.6 and assignments 1.HW, 2.HW, 3.HW and 4.HW. It uses two utterances from dev-clean and three from test-clean. The original IRSTLM exercise is adapted to a readable Python estimator and Rust-backed `arpa2fst`. The kaldi-rust package handles MFCC extraction, archive operations and CMVN statistics. The phone labels used in 2.5 come from the original workshop’s reference alignments. See the [source credits and licenses](NOTICE.md).
+
+3.HW restores Capizzi’s OpenFst assignment between the grammar and HCLG labs. The [lesson crosswalk](COURSE-CROSSWALK.md) maps each notebook to its sources.

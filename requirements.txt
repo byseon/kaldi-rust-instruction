@@ -1,0 +1,6 @@
+kaldi-rust @ https://raw.githubusercontent.com/byseon/kaldi-rust/5e507e7fd40131c21303f2b69450183c8ffa6505/dist/kaldi_rust-0.1.0a5-1-cp310-abi3-macosx_11_0_arm64.whl#sha256=bc76a1590bc66e929bbc2ff6e427e2a88a6dd6f11a3aa5c879639b6c84dcd813 ; sys_platform == "darwin" and platform_machine == "arm64"
+kaldi-rust @ https://raw.githubusercontent.com/byseon/kaldi-rust/971c0ae058d46d281aa1f9c85e6a9c9d51c3e445/dist/kaldi_rust-0.1.0a5-1-cp310-abi3-manylinux_2_28_x86_64.whl#sha256=17eb33f0225fc7e90747852b82012a5577538fbff9a61c4f4bcf7dab94254a6d ; sys_platform == "linux" and platform_machine == "x86_64"
+jupyterlab>=4,<5
+matplotlib>=3.8,<4
+numpy>=1.26,<3
+soundfile>=0.12,<1

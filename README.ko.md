@@ -1,14 +1,14 @@
-# Kaldi 음성 인식 실습 · 셸 기초부터 디코딩 그래프까지
+# Kaldi 음성 인식 실습 · 셸 기초부터 음성 인식과 정렬까지
 
 [English](README.md)
 
-LibriSpeech 낭독 음성으로 데이터 준비, 언어 모델, 음향 특징 추출을 실습합니다. 세 가지 음향 모델을 학습하고 결정 트리와 가우시안 혼합 분포를 비교한 뒤, 직접 추출한 MFCC로 음소 사례 연구를 설계합니다.
+LibriSpeech 낭독 음성으로 데이터 준비, 언어 모델, 음향 특징 추출을 실습합니다. 세 가지 음향 모델을 학습하고 결정 트리와 가우시안 혼합 분포를 비교한 뒤, 직접 추출한 MFCC로 음소 사례 연구를 설계합니다. 이어서 모델별 디코딩 그래프로 새 화자의 음성을 인식하고, 어떤 단어에서 오류가 났는지와 음소 경계가 어디에 놓였는지 살펴봅니다.
 
 원본 Kaldi INSTRUCTIONAL 강의는 Michael Capizzi가 만들었습니다. 이 한·영 Rust판은 Seongjin Park이 번역·재구성한 한국어 강의의 단원 순서를 따릅니다. [원본 강의](https://github.com/michaelcapizzi/kaldi/tree/7f7c87e1f3139aecfeeda4483e1defb27be64200/egs/INSTRUCTIONAL) · [기존 한국어판](https://github.com/seongjinpark-88/kaldi/tree/7454ef603b683e52b7feb413c0211040b8fa3544/egs/INSTRUCTIONAL) · [출처 고지](NOTICE.md)
 
 ## 시작하기
 
-Python 3.12 환경에서 Apple Silicon Mac 또는 glibc 2.28 이상인 x86-64 Linux(예: Ubuntu 24.04)를 사용하세요. Git과 uv가 필요합니다. 아래 명령으로 저장소를 내려받으면 실습에 쓰는 음성 네 개와 전사도 함께 받습니다.
+Python 3.12 환경에서 Apple Silicon Mac 또는 glibc 2.28 이상인 x86-64 Linux(예: Ubuntu 24.04)를 사용하세요. Git과 uv가 필요합니다. 아래 명령으로 저장소를 내려받으면 실습에 쓰는 음성과 전사도 함께 받습니다.
 
 ```sh
 git clone https://github.com/byseon/kaldi-rust-instruction.git
@@ -48,6 +48,14 @@ uv pip install --python .venv/bin/python -r requirements.txt
 - [3.4 · 델타 트라이폰 그래프 만들기](notebooks/ko/3.4-compile-triphone-hclg.ipynb)
 - [3.5 · LDA+MLLT 트라이폰 그래프 만들기](notebooks/ko/3.5-compile-lda-mllt-hclg.ipynb)
 - [3.6 · HCLG.fst 구조와 세 모델 비교하기](notebooks/ko/3.6-analyze-hclg.ipynb)
+- [4.0 · 테스트 데이터 준비하기](notebooks/ko/4.0-prepare-test-data.ipynb)
+- [4.1 · 모노폰으로 테스트 발화 디코딩하기](notebooks/ko/4.1-decode-monophones.ipynb)
+- [4.2 · 델타 트라이폰으로 디코딩하기](notebooks/ko/4.2-decode-triphones.ipynb)
+- [4.3 · LDA+MLLT 트라이폰으로 디코딩하기](notebooks/ko/4.3-decode-lda-mllt.ipynb)
+- [4.4 · 디코딩 결과와 평가 지표 살펴보기](notebooks/ko/4.4-inspect-decode-results.ipynb)
+- [4.5 · 학습 발화의 음소 정렬과 TextGrid 분석](notebooks/ko/4.5-align-training-phones.ipynb)
+- [4.6 · 테스트 발화의 강제 정렬과 인식 경로 비교](notebooks/ko/4.6-align-test-phones.ipynb)
+- [4.HW · 최종 실험 · 인식 오류와 실행 시간 비교](notebooks/ko/4.HW-final-experiment.ipynb)
 
 ## 바로 MFCC 실습을 열려면
 
@@ -73,6 +81,16 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -m recipes.graphs all
 ```
 
+## 테스트 평가부터 시작하려면
+
+새로 클론했다면 위의 데이터 준비·음향 모델 학습·그래프 생성 명령을 먼저 실행하세요. 4.0부터 4.HW까지 노트북을 순서대로 열면 됩니다. 4.4에 필요한 세 모델의 기준 래티스와 채점 결과를 한 번에 만들려면 아래 명령을 사용하세요. 인식 결과와 CTM, 3개 층의 Praat TextGrid는 `work/evaluation/`에 생성됩니다. TextGrid는 같은 발화의 WAV와 함께 여세요.
+
+화자 1089의 세 발화 모두 정답 전사 전체로 채점합니다. 그래프의 탐색 어휘는 37단어입니다. 4.6에서는 세 녹음 모두 인식 경로의 음소 시각을 확인할 수 있습니다. 추가한 녹음은 정답의 각 단어에 학습한 음소로 표현할 수 있는 발음이 있어 정답 전사 강제 정렬도 실행합니다.
+
+```sh
+.venv/bin/python -m recipes.evaluation
+```
+
 ## 강의 범위와 출처
 
-원본 강의 0.0~3.6의 순서와 1.HW·2.HW를 유지한 소규모 실습판입니다. 대용량 말뭉치 대신 dev-clean과 test-clean에서 두 발화씩 사용합니다. 원본 IRSTLM 실습은 읽어볼 수 있는 Python 추정기와 Rust `arpa2fst`로 옮겼습니다. `kaldi-rust`가 MFCC, 아카이브 입출력 및 CMVN 통계를 처리합니다. 2.5의 음소 레이블은 원본 수업의 참조 정렬입니다. 음성 및 교재 출처와 이용 조건은 [자료 고지](NOTICE.md)에 있습니다.
+원본 강의 0.0~4.6의 순서와 1.HW·2.HW·4.HW를 유지한 소규모 실습판입니다. 대용량 말뭉치 대신 dev-clean과 test-clean에서 각각 두 발화와 세 발화를 사용합니다. 원본 IRSTLM 실습은 읽어볼 수 있는 Python 추정기와 Rust `arpa2fst`로 옮겼습니다. `kaldi-rust`가 MFCC, 아카이브 입출력 및 CMVN 통계를 처리합니다. 2.5의 음소 레이블은 원본 수업의 참조 정렬입니다. 음성 및 교재 출처와 이용 조건은 [자료 고지](NOTICE.md)에 있습니다.

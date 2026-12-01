@@ -1,14 +1,14 @@
-# Kaldi speech recognition labs · From the shell to decoding graphs
+# Kaldi speech recognition labs · From the shell to recognition and alignment
 
 [한국어](README.ko.md)
 
-Prepare real LibriSpeech recordings, build a toy language model and extract speech features with kaldi-rust. Train three acoustic models, inspect their decision trees and Gaussian mixtures, and design an MFCC case study of your own.
+Prepare real LibriSpeech recordings, build a toy language model and extract speech features with kaldi-rust. Train three acoustic models, inspect their decision trees and Gaussian mixtures, and design an MFCC case study of your own. Build a decoding graph for each model, recognize speech from a held-out speaker, and compare word errors and phone boundaries.
 
 Michael Capizzi created the original Kaldi INSTRUCTIONAL course. This bilingual Rust edition follows Seongjin Park’s Korean adaptation and lesson numbering. [Original course](https://github.com/michaelcapizzi/kaldi/tree/7f7c87e1f3139aecfeeda4483e1defb27be64200/egs/INSTRUCTIONAL) · [Korean adaptation](https://github.com/seongjinpark-88/kaldi/tree/7454ef603b683e52b7feb413c0211040b8fa3544/egs/INSTRUCTIONAL) · [Credits](NOTICE.md)
 
 ## Get started
 
-Use Python 3.12 on an Apple Silicon Mac or x86-64 Linux with glibc 2.28 or newer (e.g. Ubuntu 24.04). Install Git and uv, then clone the course. The four recordings and their transcripts come with the checkout.
+Use Python 3.12 on an Apple Silicon Mac or x86-64 Linux with glibc 2.28 or newer (e.g. Ubuntu 24.04). Install Git and uv, then clone the course. The recordings and their transcripts come with the checkout.
 
 ```sh
 git clone https://github.com/byseon/kaldi-rust-instruction.git
@@ -48,6 +48,14 @@ In JupyterLab, open lesson 0.0 under `notebooks/en/` and follow the links in ord
 - [3.4 · Compile the delta triphone graph](notebooks/en/3.4-compile-triphone-hclg.ipynb)
 - [3.5 · Compile the LDA+MLLT triphone graph](notebooks/en/3.5-compile-lda-mllt-hclg.ipynb)
 - [3.6 · Analyze and compare HCLG.fst](notebooks/en/3.6-analyze-hclg.ipynb)
+- [4.0 · Freeze the test subset](notebooks/en/4.0-prepare-test-data.ipynb)
+- [4.1 · Decode the held-out data with monophones](notebooks/en/4.1-decode-monophones.ipynb)
+- [4.2 · Decode with the delta triphone model](notebooks/en/4.2-decode-triphones.ipynb)
+- [4.3 · Decode with the LDA+MLLT triphone model](notebooks/en/4.3-decode-lda-mllt.ipynb)
+- [4.4 · Inspect lattices, transcripts and scores](notebooks/en/4.4-inspect-decode-results.ipynb)
+- [4.5 · Read training phone alignments and export TextGrids](notebooks/en/4.5-align-training-phones.ipynb)
+- [4.6 · Compare forced and decoded phone timings on test speech](notebooks/en/4.6-align-test-phones.ipynb)
+- [4.HW · Final experiment · Compare accuracy and runtime](notebooks/en/4.HW-final-experiment.ipynb)
 
 ## Jump to the MFCC lab
 
@@ -73,6 +81,16 @@ To start at 3.1 in a fresh checkout, run the data and acoustic training commands
 .venv/bin/python -m recipes.graphs all
 ```
 
+## Start with held-out evaluation
+
+From a fresh checkout, first run the data, acoustic training and graph commands above. Then open 4.0 and follow the notebooks through 4.HW. To generate the three baseline lattice decodes for 4.4 directly, run the command below. Results, CTMs and three-tier Praat TextGrids go under `work/evaluation/`. Open a TextGrid with its matching WAV.
+
+All three recordings from speaker 1089 are scored against their full reference text. The graph has a 37-word vocabulary. In 4.6, decoded phone times are available for all three utterances. The additional recording has a complete dictionary pronunciation in the trained phone inventory, so it can also be force-aligned to its reference.
+
+```sh
+.venv/bin/python -m recipes.evaluation
+```
+
 ## Course scope and sources
 
-This classroom edition preserves the sequence of lessons 0.0–3.6 and assignments 1.HW and 2.HW. It uses two utterances each from dev-clean and test-clean. The original IRSTLM exercise is adapted to a readable Python estimator and Rust-backed `arpa2fst`. The kaldi-rust package handles MFCC extraction, archive operations and CMVN statistics. The phone labels used in 2.5 come from the original workshop’s reference alignments. See the [source credits and licenses](NOTICE.md).
+This classroom edition preserves the sequence of lessons 0.0–4.6 and assignments 1.HW, 2.HW and 4.HW. It uses two utterances from dev-clean and three from test-clean. The original IRSTLM exercise is adapted to a readable Python estimator and Rust-backed `arpa2fst`. The kaldi-rust package handles MFCC extraction, archive operations and CMVN statistics. The phone labels used in 2.5 come from the original workshop’s reference alignments. See the [source credits and licenses](NOTICE.md).

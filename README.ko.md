@@ -1,8 +1,8 @@
-# Kaldi 음성 인식 실습 · 셸 기초부터 MFCC까지
+# Kaldi 음성 인식 실습 · 셸 기초부터 음향 모델까지
 
 [English](README.md)
 
-LibriSpeech 낭독 음성으로 데이터 준비, 언어 모델, 음향 특징 추출을 실습합니다. 마지막 단원에서는 직접 추출한 MFCC와 원본 강의의 프레임별 음소 정렬을 겹쳐 ‘MISTER’와 ‘QUILTER’의 IH 모음을 비교합니다.
+LibriSpeech 낭독 음성으로 데이터 준비, 언어 모델, 음향 특징 추출을 실습합니다. 세 가지 음향 모델을 학습하고 결정 트리와 가우시안 혼합 분포를 비교한 뒤, 직접 추출한 MFCC로 음소 사례 연구를 설계합니다.
 
 ## 시작하기
 
@@ -33,6 +33,13 @@ uv pip install --python .venv/bin/python -r requirements.txt
 - [2.3 · MFCC 추출하기](notebooks/ko/2.3-extract-mfcc.ipynb)
 - [2.4 · MFCC 아카이브 살펴보기](notebooks/ko/2.4-inspect-archives.ipynb)
 - [2.5 · MFCC 읽기와 시각화](notebooks/ko/2.5-examine-mfcc.ipynb)
+- [2.6 · 음향 모델 학습 설정하기](notebooks/ko/2.6-acoustic-configuration.ipynb)
+- [2.7 · 모노폰 GMM-HMM 학습하기](notebooks/ko/2.7-train-monophones.ipynb)
+- [2.8 · 델타 특징으로 트라이폰 학습하기](notebooks/ko/2.8-train-delta-triphones.ipynb)
+- [2.9 · LDA와 MLLT로 트라이폰 학습하기](notebooks/ko/2.9-train-lda-mllt.ipynb)
+- [2.10 · 학습 실험 디렉터리 살펴보기](notebooks/ko/2.10-inspect-experiments.ipynb)
+- [2.11 · 결정 트리와 음향 모델 분석하기](notebooks/ko/2.11-analyze-acoustic-models.ipynb)
+- [2.HW · 과제 · MFCC 사례 연구](notebooks/ko/2.HW-mfcc-case-study.ipynb)
 
 ## 바로 MFCC 실습을 열려면
 
@@ -42,6 +49,14 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python recipes/course.py all
 ```
 
+## 음향 모델 실습부터 시작하려면
+
+위의 데이터 준비 명령을 실행한 뒤 2.6부터 순서대로 여세요. 2.10과 2.11의 분석에 바로 쓸 모델이 필요하면 아래 명령으로 세 학습 단계를 차례로 실행하세요. 두 학습 발화에 맞춰 음소마다 방출 상태를 하나 두며, 참조 정렬에서 가져온 음소 순서로 학습 그래프를 만듭니다. 균등 정렬로 시작해 모델이 프레임 경계를 다시 추정합니다.
+
+```sh
+.venv/bin/python -m recipes.acoustic all
+```
+
 ## 강의 범위와 출처
 
-원본 강의 0.0~2.5의 순서와 1.HW를 유지한 소규모 실습판입니다. 대용량 말뭉치 대신 dev-clean과 test-clean에서 두 발화씩 사용합니다. 원본 IRSTLM 실습은 읽어볼 수 있는 Python 추정기와 Rust `arpa2fst`로 옮겼습니다. `kaldi-rust`가 MFCC, 아카이브 입출력 및 CMVN 통계를 처리합니다. 2.5의 음소 레이블은 원본 수업의 참조 정렬입니다. 음성 및 교재 출처와 이용 조건은 [자료 고지](NOTICE.md)에 있습니다.
+원본 강의 0.0~2.11의 순서와 1.HW·2.HW를 유지한 소규모 실습판입니다. 대용량 말뭉치 대신 dev-clean과 test-clean에서 두 발화씩 사용합니다. 원본 IRSTLM 실습은 읽어볼 수 있는 Python 추정기와 Rust `arpa2fst`로 옮겼습니다. `kaldi-rust`가 MFCC, 아카이브 입출력 및 CMVN 통계를 처리합니다. 2.5의 음소 레이블은 원본 수업의 참조 정렬입니다. 음성 및 교재 출처와 이용 조건은 [자료 고지](NOTICE.md)에 있습니다.

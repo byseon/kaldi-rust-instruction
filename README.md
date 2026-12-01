@@ -1,8 +1,8 @@
-# Kaldi speech recognition labs · From the shell to MFCCs
+# Kaldi speech recognition labs · From the shell to acoustic models
 
 [한국어](README.ko.md)
 
-Prepare real LibriSpeech recordings, build a toy language model and extract speech features with kaldi-rust. In the final lab, compare the vowel in “mister” with the vowel in “Quilter” using your own MFCCs and the original workshop’s frame-level phone alignments.
+Prepare real LibriSpeech recordings, build a toy language model and extract speech features with kaldi-rust. Train three acoustic models, inspect their decision trees and Gaussian mixtures, and design an MFCC case study of your own.
 
 ## Get started
 
@@ -33,6 +33,13 @@ In JupyterLab, open lesson 0.0 under `notebooks/en/` and follow the links in ord
 - [2.3 · Extract MFCCs](notebooks/en/2.3-extract-mfcc.ipynb)
 - [2.4 · Inspect the MFCC archives](notebooks/en/2.4-inspect-archives.ipynb)
 - [2.5 · Read and visualize MFCCs](notebooks/en/2.5-examine-mfcc.ipynb)
+- [2.6 · Configure acoustic training](notebooks/en/2.6-acoustic-configuration.ipynb)
+- [2.7 · Train a monophone GMM-HMM](notebooks/en/2.7-train-monophones.ipynb)
+- [2.8 · Train context-dependent triphones with deltas](notebooks/en/2.8-train-delta-triphones.ipynb)
+- [2.9 · Train triphones with LDA and MLLT](notebooks/en/2.9-train-lda-mllt.ipynb)
+- [2.10 · Inspect the experiment directories](notebooks/en/2.10-inspect-experiments.ipynb)
+- [2.11 · Analyze the decision trees and GMMs](notebooks/en/2.11-analyze-acoustic-models.ipynb)
+- [2.HW · Assignment · Investigate MFCCs](notebooks/en/2.HW-mfcc-case-study.ipynb)
 
 ## Jump to the MFCC lab
 
@@ -42,6 +49,14 @@ Run this from the repository root, then open 2.5. It converts the recordings, pr
 .venv/bin/python recipes/course.py all
 ```
 
+## Start with acoustic training
+
+Run the data preparation command above, then start at 2.6. To prepare the models for analysis in 2.10 and 2.11 directly, run all three training stages below. The two-utterance recipe uses one emitting state per phone. Training graphs use the ordered phone transcripts recovered from the reference labels. The recipe starts with equal alignment and estimates fresh frame boundaries.
+
+```sh
+.venv/bin/python -m recipes.acoustic all
+```
+
 ## Course scope and sources
 
-This classroom edition preserves the sequence of lessons 0.0–2.5 and assignment 1.HW. It uses two utterances each from dev-clean and test-clean. The original IRSTLM exercise is adapted to a readable Python estimator and Rust-backed `arpa2fst`. The kaldi-rust package handles MFCC extraction, archive operations and CMVN statistics. The phone labels used in 2.5 come from the original workshop’s reference alignments. See the [source credits and licenses](NOTICE.md).
+This classroom edition preserves the sequence of lessons 0.0–2.11 and assignments 1.HW and 2.HW. It uses two utterances each from dev-clean and test-clean. The original IRSTLM exercise is adapted to a readable Python estimator and Rust-backed `arpa2fst`. The kaldi-rust package handles MFCC extraction, archive operations and CMVN statistics. The phone labels used in 2.5 come from the original workshop’s reference alignments. See the [source credits and licenses](NOTICE.md).

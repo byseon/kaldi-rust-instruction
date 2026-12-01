@@ -12,8 +12,15 @@ from nbclient import NotebookClient
 def verify():
     root = Path(__file__).resolve().parents[1]
     os.environ["PATH"] = str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"]
-    editions = [sorted((root / "notebooks" / lang).glob("*.ipynb")) for lang in ("en", "ko")]
-    assert len(editions[0]) == 13 and [p.name for p in editions[0]] == [p.name for p in editions[1]]
+    order = ["0.0", "0.1", "1.1", "1.2", "1.3", "1.4", "1.HW",
+             *(f"2.{n}" for n in range(12)), "2.HW"]
+    editions = []
+    for lang in ("en", "ko"):
+        paths = list((root / "notebooks" / lang).glob("*.ipynb"))
+        paths.sort(key=lambda p: order.index(p.name.split("-", 1)[0]))
+        assert [p.name.split("-", 1)[0] for p in paths] == order
+        editions.append(paths)
+    assert [p.name for p in editions[0]] == [p.name for p in editions[1]]
     for paths in editions:
         with TemporaryDirectory() as temp:
             course = Path(temp)

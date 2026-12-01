@@ -1,0 +1,5 @@
+{
+  "mono": {"gaussians": 80},
+  "deltas": {"leaves": 64, "gaussians": 100},
+  "lda_mllt": {"leaves": 80, "gaussians": 120, "splice_context": 1, "lda_dim": 12}
+}
